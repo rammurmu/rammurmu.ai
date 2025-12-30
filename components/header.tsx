@@ -58,7 +58,7 @@ export default function Header() {
 
         {/* Mobile Navigation Toggle */}
         <div className="flex items-center gap-2 md:hidden">
-          <Search />
+          {/*  <Search /> */}
           {/* <LanguageSwitcher /> */}
           {/*   <ThemeCustomizer /> */}
           <ThemeToggle />
