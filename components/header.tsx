@@ -12,8 +12,8 @@ import ThemeCustomizer from "@/components/theme-customizer"
 const navItems = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
+//  { name: "Skills", href: "#skills" },
+//  { name: "Projects", href: "#projects" },
   { name: "Blog", href: "#blog" },
   { name: "Contact", href: "#contact" },
 ]
@@ -50,8 +50,8 @@ export default function Header() {
           ))}
           <div className="flex items-center gap-2">
             <Search />
-            <LanguageSwitcher />
-            <ThemeCustomizer />
+     {/*.   <LanguageSwitcher /> */}
+     {/*       <ThemeCustomizer /> */}
             <ThemeToggle />
           </div>
         </nav>
@@ -59,8 +59,8 @@ export default function Header() {
         {/* Mobile Navigation Toggle */}
         <div className="flex items-center gap-2 md:hidden">
           <Search />
-          <LanguageSwitcher />
-          <ThemeCustomizer />
+          {/* <LanguageSwitcher /> */}
+          {/*   <ThemeCustomizer /> */}
           <ThemeToggle />
           <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)} className="md:hidden">
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
