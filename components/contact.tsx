@@ -88,7 +88,7 @@ export default function Contact() {
               </div>
               <div>
                 <h3 className="text-lg font-semibold mb-1">{t("contact.location")}</h3>
-                <p className="text-muted-foreground">Bokaro & Ranchi, Jharkhand,India</p>
+                <p className="text-muted-foreground">RunAsh, Jharkhand,India</p>
               </div>
             </div>
 
