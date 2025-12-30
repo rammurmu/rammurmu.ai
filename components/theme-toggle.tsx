@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button"
 import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import LanguageSwitcher from "@/components/language-switcher"
+import ThemeCustomizer from "@/components/theme-customizer"
 
 export default function ThemeToggle() {
   const { theme, setTheme } = useTheme()
@@ -106,6 +108,8 @@ export default function ThemeToggle() {
             </motion.span>
           )}
         </DropdownMenuItem>
+        <LanguageSwitcher />
+        <ThemeCustomizer />
       </DropdownMenuContent>
     </DropdownMenu>
   )
