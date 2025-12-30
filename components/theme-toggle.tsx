@@ -108,8 +108,12 @@ export default function ThemeToggle() {
             </motion.span>
           )}
         </DropdownMenuItem>
-        <LanguageSwitcher />
+        <DropdownMenuItem>
+          <LanguageSwitcher />
+        </DropdownMenuItem>
+        <DropdownMenuItem>
         <ThemeCustomizer />
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )
