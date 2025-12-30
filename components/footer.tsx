@@ -13,11 +13,11 @@ export default function Footer() {
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="mb-6 md:mb-0">
-            <Link href="#home" className="text-2xl font-bold">
+            <Link href="https://github.com/rammurmu.io" className="text-2xl font-bold">
               Ram<span className="text-primary">Murmu</span>
             </Link>
             <p className="text-muted-foreground mt-2 max-w-md">
-              .
+              rammurmu
             </p>
           </div>
 
