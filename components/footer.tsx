@@ -17,27 +17,27 @@ export default function Footer() {
               Ram<span className="text-primary">Murmu</span>
             </Link>
             <p className="text-muted-foreground mt-2 max-w-md">
-              Creating modern web experiences with a focus on performance, accessibility, and user experience.
+              .
             </p>
           </div>
 
           <div className="flex gap-4">
-            <Link href="#" className="p-2 rounded-full bg-background/80 hover:bg-primary/20 transition-colors">
+            <Link href="https://github.com/rammurmu" className="p-2 rounded-full bg-background/80 hover:bg-primary/20 transition-colors">
               <Github className="h-5 w-5" />
               <span className="sr-only">GitHub</span>
             </Link>
-            <Link href="#" className="p-2 rounded-full bg-background/80 hover:bg-primary/20 transition-colors">
+            <Link href="https://linkedin.com/in/rammurmu" className="p-2 rounded-full bg-background/80 hover:bg-primary/20 transition-colors">
               <Linkedin className="h-5 w-5" />
               <span className="sr-only">LinkedIn</span>
             </Link>
-            <Link href="#" className="p-2 rounded-full bg-background/80 hover:bg-primary/20 transition-colors">
+            <Link href="https://x.com/_rammurmu" className="p-2 rounded-full bg-background/80 hover:bg-primary/20 transition-colors">
               <Twitter className="h-5 w-5" />
               <span className="sr-only">Twitter</span>
             </Link>
-            <Link href="#" className="p-2 rounded-full bg-background/80 hover:bg-primary/20 transition-colors">
+            {/* <Link href="https://Instagram.com/runash-ai" className="p-2 rounded-full bg-background/80 hover:bg-primary/20 transition-colors">
               <Instagram className="h-5 w-5" />
               <span className="sr-only">Instagram</span>
-            </Link>
+            </Link> */}
           </div>
         </div>
 
