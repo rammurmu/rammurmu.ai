@@ -61,7 +61,7 @@ export default function Header() {
           {/*  <Search /> */}
           {/* <LanguageSwitcher /> */}
           {/*   <ThemeCustomizer /> */}
-          <ThemeToggle />
+          {/* <ThemeToggle /> */}
           <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)} className="md:hidden">
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
