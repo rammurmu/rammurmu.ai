@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, Clock } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SectionTitle, FadeIn } from "./motion-wrapper"
 import BlogCard from "./blog-card"
@@ -15,7 +15,8 @@ const blogPosts = [
     date: "May 15, 2023",
     readTime: "8 min read",
     slug: "building-scalable-react-applications",
-    image: "/placeholder.svg?height=300&width=600",
+    image: "/blog/scalable-react.svg",
+    category: "Engineering",
   },
   {
     id: 2,
@@ -25,7 +26,8 @@ const blogPosts = [
     date: "June 22, 2023",
     readTime: "6 min read",
     slug: "future-of-web-development-ai",
-    image: "/placeholder.svg?height=300&width=600",
+    image: "/blog/ai-integration.svg",
+    category: "AI",
   },
   {
     id: 3,
@@ -35,7 +37,8 @@ const blogPosts = [
     date: "July 10, 2023",
     readTime: "10 min read",
     slug: "optimizing-database-performance",
-    image: "/placeholder.svg?height=300&width=600",
+    image: "/blog/database-performance.svg",
+    category: "Databases",
   },
 ]
 
@@ -67,15 +70,7 @@ export default function BlogPreview() {
         {blogPosts.length > 0 ? (
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {blogPosts.map((post, index) => (
-              <FadeIn key={post.id} delay={index * 1.5}>
-                <article className="group relative h-full rounded-2xl border border-border/60 bg-background/60 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/40 hover:shadow-[0_20px_40px_-20px_rgba(249,115,22,0.25)]">
-                  <BlogCard post={post} index={index} />
-                  <div className="flex items-center gap-1.5 px-6 pb-5 -mt-2 text-xs text-muted-foreground">
-                    <Clock className="h-3.5 w-3.5" />
-                    <span>{post.readTime}</span>
-                  </div>
-                </article>
-              </FadeIn>
+              <BlogCard key={post.id} post={post} index={index} />
             ))}
           </div>
         ) : (
