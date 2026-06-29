@@ -23,9 +23,6 @@ export default function Footer() {
             <Link href="/" className="text-2xl font-bold tracking-tight transition-opacity hover:opacity-80">
               Ram<span className="text-primary">Murmu</span>
             </Link>
-            <p className="text-muted-foreground mt-2 max-w-md text-sm">
-              Full-stack developer building thoughtful web experiences.
-            </p>
           </div>
 
           <nav aria-label="Social media links" className="flex gap-3">
