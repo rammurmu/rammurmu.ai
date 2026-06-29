@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-
+import Image from "next/image"
 import { useState, useRef, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -167,7 +167,7 @@ export default function Chatbot() {
             <div className="p-4 border-b flex items-center justify-between bg-muted/50">
               <div className="flex items-center gap-3">
                 <Avatar>
-                  <AvatarImage src="/placeholder.svg?height=40&width=40" alt="Bot Avatar" />
+                  <AvatarImage src="/rammurmu.jpg?height=40&width=40" alt="Bot Avatar" />
                   <AvatarFallback>RM</AvatarFallback>
                 </Avatar>
                 <div>
