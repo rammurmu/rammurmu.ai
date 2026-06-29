@@ -119,17 +119,17 @@ export default function Header() {
             )
           })}
           <div className="flex items-center gap-2 ml-4 pl-4 border-l border-border/60">
-            {/* <Search /> */}
+             <Search /> 
             {/* <LanguageSwitcher /> */}
             {/* <ThemeCustomizer /> */}
-            {/* <ThemeToggle /> */}
+            <ThemeToggle /> 
           </div>
         </nav>
 
         {/* Mobile Navigation Toggle */}
         <div className="flex items-center gap-1 md:hidden">
-          <Search />
-          <ThemeToggle />
+          {/* <Search /> */}
+          {/*  <ThemeToggle /> */}
           <Button
             ref={menuButtonRef}
             variant="ghost"
