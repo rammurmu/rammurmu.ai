@@ -7,12 +7,12 @@ const aboutCards = [
   {
     icon: GraduationCap,
     title: "Education",
-    items: [ "Bachelor's in Computer Science", "Massachusetts Institute of Technology","2014 Present"],
+    items: ["Bachelor's in Computer Science", "Massachusetts Institute of Technology", "2014 Present"],
   },
   {
     icon: Briefcase,
     title: "Experience",
-    items: ["Tech Lead at RunAsh AI" " AI/ML and LLM/vLLM],
+    items: ["Tech Lead at RunAsh AI", "AI/ML", "LLM/vLLM"],
   },
   {
     icon: Heart,
