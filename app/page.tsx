@@ -23,8 +23,8 @@ export default function Home() {
         <Skills />
       </div>
       <Timeline />
-      {/* <ProjectCarousel /> */}
-      {/*  <Projects /> */}
+      <ProjectCarousel /> 
+      <Projects />
       <Testimonials />
       <BlogPreview />
       {/* <AnalyticsDashboard /> */}
