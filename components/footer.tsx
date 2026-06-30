@@ -21,7 +21,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-center md:text-left">
             <Link href="/" className="text-2xl font-bold tracking-tight transition-opacity hover:opacity-80">
-              Ram<span className="text-primary">Murmu</span>
+              R<span className="text-primary">M</span>
             </Link>
           </div>
 
