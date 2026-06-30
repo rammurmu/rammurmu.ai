@@ -1,0 +1,50 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="abg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#150d07"/>
+      <stop offset="100%" stop-color="#080605"/>
+    </linearGradient>
+    <linearGradient id="aaccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <radialGradient id="aglow" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#abg)"/>
+  <circle cx="600" cy="260" r="430" fill="url(#aglow)"/>
+
+  <!-- abstracted brain / neural research mark -->
+  <g transform="translate(600,260)">
+    <g stroke="url(#aaccent)" stroke-width="1.4" opacity="0.5">
+      <line x1="0" y1="0" x2="-90" y2="-60"/>
+      <line x1="0" y1="0" x2="90" y2="-60"/>
+      <line x1="0" y1="0" x2="-110" y2="20"/>
+      <line x1="0" y1="0" x2="110" y2="20"/>
+      <line x1="0" y1="0" x2="-60" y2="100"/>
+      <line x1="0" y1="0" x2="60" y2="100"/>
+      <line x1="-90" y1="-60" x2="-110" y2="20"/>
+      <line x1="90" y1="-60" x2="110" y2="20"/>
+      <line x1="-110" y1="20" x2="-60" y2="100"/>
+      <line x1="110" y1="20" x2="60" y2="100"/>
+      <line x1="-60" y1="100" x2="60" y2="100"/>
+      <line x1="-90" y1="-60" x2="90" y2="-60"/>
+    </g>
+    <circle r="14" fill="url(#aaccent)"/>
+    <g fill="url(#aaccent)">
+      <circle cx="-90" cy="-60" r="8"/>
+      <circle cx="90" cy="-60" r="8"/>
+      <circle cx="-110" cy="20" r="9"/>
+      <circle cx="110" cy="20" r="9"/>
+      <circle cx="-60" cy="100" r="7" opacity="0.85"/>
+      <circle cx="60" cy="100" r="7" opacity="0.85"/>
+    </g>
+    <!-- shield ring suggesting safety/responsibility -->
+    <circle r="170" fill="none" stroke="url(#aaccent)" stroke-width="1.2" opacity="0.3" stroke-dasharray="2 10"/>
+  </g>
+
+  <text x="80" y="540" font-family="Georgia, serif" font-size="22" fill="#fbbf24" letter-spacing="2" opacity="0.85">RUNASH AI</text>
+  <text x="80" y="575" font-family="Georgia, serif" font-size="16" fill="#8a7d70">Applied research lab</text>
+</svg>
