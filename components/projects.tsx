@@ -11,72 +11,34 @@ import ProjectCard3D from "./project-card-3d"
 const projects = [
   {
     id: 1,
-    title: "HealthTrack Pro",
-    description: "A comprehensive health tracking application with personalized insights and analytics dashboard.",
-    image: "/placeholder.svg?height=400&width=600",
+    title: "Runash Son's of Industries",
+    description: "A family-run micro, small, and medium enterprise.",
+    image: "/projects/runash-industries.svg",
     tags: ["React", "Node.js", "MongoDB", "Chart.js"],
-    liveUrl: "https://healthtrack-pro.example.com",
-    githubUrl: "https://github.com/rammurmu/healthtrack-pro",
-    slug: "healthtrack-pro",
-    featured: true,
+    liveUrl: "https://runashindustries.in",
+    githubUrl: "https://github.com/rammurmu/runashindustries",
+    slug: "runash-sons-of-industries",
   },
   {
     id: 2,
-    title: "EcoShop",
-    description:
-      "An e-commerce platform focused on eco-friendly products with integrated payment processing and inventory management.",
-    image: "/placeholder.svg?height=400&width=600",
-    tags: ["Next.js", "Stripe", "PostgreSQL", "Tailwind CSS"],
-    liveUrl: "https://ecoshop.example.com",
-    githubUrl: "https://github.com/rammurmu/ecoshop",
-    slug: "ecoshop",
-    featured: true,
+    title: "RunAsh",
+    description: "A live commerce platform.",
+    image: "/projects/runash.svg",
+    tags: ["Next.js", "PostgreSQL", "Tailwind CSS"],
+    liveUrl: "https://runash.in",
+    githubUrl: "https://github.com/rammurmu/runash",
+    slug: "runash",
   },
   {
     id: 3,
-    title: "DevConnect",
-    description: "A social platform for developers to share projects, collaborate, and find job opportunities.",
-    image: "/placeholder.svg?height=400&width=600",
-    tags: ["React", "Firebase", "Redux", "Material UI"],
-    liveUrl: "https://devconnect.example.com",
-    githubUrl: "https://github.com/rammurmu/devconnect",
-    slug: "devconnect",
-    featured: true,
-  },
-  {
-    id: 4,
-    title: "SmartHome Hub",
-    description: "IoT dashboard for controlling and monitoring smart home devices with real-time updates.",
-    image: "/placeholder.svg?height=400&width=600",
-    tags: ["Vue.js", "Express", "Socket.io", "MongoDB"],
-    liveUrl: "https://smarthome-hub.example.com",
-    githubUrl: "https://github.com/rammurmu/smarthome-hub",
-    slug: "smarthome-hub",
-    featured: false,
-  },
-  {
-    id: 5,
-    title: "TravelBuddy",
+    title: "RunAsh AI",
     description:
-      "Travel planning application with itinerary management, expense tracking, and location recommendations.",
-    image: "/placeholder.svg?height=400&width=600",
-    tags: ["React Native", "GraphQL", "AWS", "MapBox"],
-    liveUrl: "https://travelbuddy.example.com",
-    githubUrl: "https://github.com/rammurmu/travelbuddy",
-    slug: "travelbuddy",
-    featured: false,
-  },
-  {
-    id: 6,
-    title: "CodeReview AI",
-    description:
-      "AI-powered code review tool that provides suggestions and identifies potential bugs and security issues.",
-    image: "/placeholder.svg?height=400&width=600",
-    tags: ["Python", "TensorFlow", "FastAPI", "Docker"],
-    liveUrl: "https://codereview-ai.example.com",
-    githubUrl: "https://github.com/rammurmu/codereview-ai",
-    slug: "codereview-ai",
-    featured: false,
+      "RunAsh AI is an applied research lab dedicated to securing the benefits of artificial intelligence — and mitigating its risks — for all of humanity.",
+    image: "/projects/runash-ai.svg",
+    tags: ["React", "Next.js", "Tailwind CSS", "Shadcn UI"],
+    liveUrl: "https://ai.runash.in",
+    githubUrl: "https://github.com/rammurmu/runash-ai",
+    slug: "runash-ai",
   },
 ]
 
@@ -86,16 +48,11 @@ const allTags = Array.from(new Set(projects.flatMap((project) => project.tags)))
 export default function Projects() {
   const [selectedTags, setSelectedTags] = useState<string[]>([])
   const [filteredProjects, setFilteredProjects] = useState(projects)
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   useEffect(() => {
     if (selectedTags.length === 0) {
-      // If no tags selected, show featured projects on homepage
-      setFilteredProjects(projects.filter((project) => project.featured))
+      // No filter applied — show every project
+      setFilteredProjects(projects)
     } else {
       // Filter projects that have at least one of the selected tags
       setFilteredProjects(projects.filter((project) => project.tags.some((tag) => selectedTags.includes(tag))))
@@ -106,35 +63,51 @@ export default function Projects() {
     setSelectedTags((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]))
   }
 
-  if (!mounted) return null
-
   return (
-    <section id="projects" className="py-20 bg-muted/30 backdrop-blur-sm">
-      <div className="container mx-auto px-4">
+    <section id="projects" className="relative py-24 overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-0 left-1/2 h-[400px] w-[700px] -translate-x-1/2 rounded-full opacity-[0.06] blur-3xl"
+        style={{ background: "linear-gradient(135deg, #f97316, #f59e0b)" }}
+      />
+
+      <div className="container relative mx-auto px-4">
+        <FadeIn>
+          <span className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/5 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-orange-500">
+            Portfolio
+          </span>
+        </FadeIn>
+
         <SectionTitle>My Projects</SectionTitle>
 
         <FadeIn delay={2}>
           <p className="text-lg text-muted-foreground text-center max-w-3xl mx-auto mb-8">
-            Here are some of my recent projects. Each one was built to solve a specific problem and showcase different
-            skills and technologies.
+            Here are some of my recent projects. Each one was built to solve a specific problem and
+            showcase different skills and technologies.
           </p>
         </FadeIn>
 
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
+        <div className="flex flex-wrap justify-center gap-2 mb-10">
           {allTags.map((tag) => (
             <Badge
               key={tag}
               variant={selectedTags.includes(tag) ? "default" : "outline"}
-              className={`cursor-pointer ${
-                selectedTags.includes(tag) ? "bg-primary" : "hover:bg-primary/10"
-              } transition-colors`}
+              className={`cursor-pointer transition-colors ${
+                selectedTags.includes(tag)
+                  ? "bg-orange-500 hover:bg-orange-600 text-white border-orange-500"
+                  : "border-orange-500/30 hover:bg-orange-500/10 hover:border-orange-500/50"
+              }`}
               onClick={() => toggleTag(tag)}
             >
               {tag}
             </Badge>
           ))}
           {selectedTags.length > 0 && (
-            <Badge variant="secondary" className="cursor-pointer" onClick={() => setSelectedTags([])}>
+            <Badge
+              variant="secondary"
+              className="cursor-pointer"
+              onClick={() => setSelectedTags([])}
+            >
               Clear filters
             </Badge>
           )}
@@ -157,20 +130,26 @@ export default function Projects() {
                 </motion.div>
               ))
             ) : (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="col-span-full text-center py-12">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="col-span-full text-center py-12"
+              >
                 <p className="text-lg text-muted-foreground mb-4">No projects match the selected filters.</p>
-                <Button onClick={() => setSelectedTags([])}>Clear Filters</Button>
+                <Button onClick={() => setSelectedTags([])} className="bg-orange-500 hover:bg-orange-600 text-white">
+                  Clear Filters
+                </Button>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
 
         <div className="text-center mt-12">
-          <Button asChild size="lg">
+          <Button asChild size="lg" className="bg-orange-500 hover:bg-orange-600 text-white">
             <Link href="/projects">View All Projects</Link>
           </Button>
         </div>
       </div>
     </section>
   )
-}
+      }
