@@ -58,7 +58,7 @@ const timelineItems = [
     period: "2014 - Present",
     startYear: 2014,
     description:
-      "Focused on AI and database systems. Specialized in Software Engineering and Artificial Intelligence. Working capstone project on live streaming platform development.",
+      "Focused on AI and database systems. Specialized in Software Engineering and Artificial Intelligence. Working capstone project on live commerce platform development.",
     type: "education",
   },
 ]
