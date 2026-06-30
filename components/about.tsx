@@ -7,7 +7,7 @@ const aboutCards = [
   {
     icon: GraduationCap,
     title: "Education",
-    items: ["Bachelor's in Computer Science", "Massachusetts Institute of Technology", "2014 Present"],
+    items: ["Bachelor's in Computer Science", "Massachusetts Institute of Technology", "2014-Present"],
   },
   {
     icon: Briefcase,
