@@ -15,7 +15,7 @@ const projects = [
     description: "A multi-generational family enterprise dedicated to industrial excellence.",
     longDescription:
       "RunAsh Sons of Industries is a registered MSME (Micro, Small, and Medium Enterprise) specializing in the manufacturing, processing, and preservation sectors, bridging traditional values with modern industrial standards.",
-    image: "/placeholder.svg?height=400&width=600",
+    image: "/projects/runash-industries.svg?height=400&width=600",
     tags: ["Manufacturing", "Food Processing", "Preservation", "Agri-Tech"],
     categories: ["MSME", "Industrial", "Manufacturing"],
     liveUrl: "https://runash.industries.runash.in",
@@ -25,12 +25,12 @@ const projects = [
   },
   {
     id: 2,
-    title: "RunAsh Commerce",
+    title: "RunAsh",
     description:
       "An agentic live-commerce platform championing eco-friendly products and sustainable living.",
     longDescription:
       "RunAsh Commerce leverages agentic workflows to redefine the shopping experience, offering a curated marketplace for sustainable goods through high-engagement live interactions.",
-    image: "/placeholder.svg?height=400&width=600",
+    image: "/projects/runash.svg?height=400&width=600",
     tags: ["Next.js", "Stripe", "PostgreSQL", "Tailwind CSS"],
     categories: ["E-commerce", "Agentic AI", "Full Stack"],
     liveUrl: "https://runash.in/commerce",
@@ -58,7 +58,7 @@ const projects = [
     description: "Intelligent AI assistant for organic lifestyle, sustainable recipes, and retail automation.",
     longDescription:
       "RunAshChat is a specialized conversational AI that bridges the gap between consumers and sustainable living. It provides automated retail support and personalized advice on organic products and eco-friendly practices.",
-    image: "/placeholder.svg?height=400&width=600",
+    image: "/projects/runash-ai.svg?height=400&width=600",
     tags: ["Vercel AI SDK", "Express", "Socket.io", "PostgreSQL"],
     categories: ["AI/NLP", "Customer Success", "Automation"],
     liveUrl: "https://runash.in/chat",
@@ -73,7 +73,7 @@ const projects = [
       "Advancing the frontier of real-time video generation and live-streaming innovation.",
     longDescription:
       "RunAsh AI is an applied research lab dedicated to developing state-of-the-art transformer models and real-time video synthesis to power the next generation of digital interaction.",
-    image: "/placeholder.svg?height=400&width=600",
+    image: "/projects/runash-ai.svg?height=400&width=600",
     tags: ["PyTorch", "Transformers", "Computer Vision", "TensorFlow"],
     categories: ["Research", "Deep Learning", "Infrastructure"],
     liveUrl: "https://runash.in/ai",
