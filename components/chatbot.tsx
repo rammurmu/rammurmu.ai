@@ -1,8 +1,7 @@
 "use client"
 
 import type React from "react"
-import Image from "next/image"
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, useCallback } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { MessageSquare, X, Send, ChevronDown, Loader2 } from "lucide-react"
@@ -16,7 +15,7 @@ type Message = {
   timestamp: Date
 }
 
-// Sample predefined responses
+// Responses reflect the real Timeline / Projects / Contact data used elsewhere on this site
 const botResponses: Record<string, string[]> = {
   greeting: [
     "Hello! I'm Ram's virtual assistant. How can I help you today?",
@@ -24,24 +23,24 @@ const botResponses: Record<string, string[]> = {
     "Welcome! I can help answer questions about Ram's work and experience. What are you interested in?",
   ],
   skills: [
-    "Ram specializes in full-stack development with expertise in React, Next.js, Node.js, and various database technologies. He also has experience with cloud services and DevOps.",
-    "Ram's technical skills include frontend development (React, Next.js), backend development (Node.js, Express), database management (MongoDB, PostgreSQL), and DevOps (Docker, AWS).",
+    "Ram specializes in full-stack development with expertise in React, Next.js, Node.js, and various database technologies. He also has experience with AI/ML tooling like TensorFlow and PyTorch.",
+    "Ram's technical skills include frontend development (React, Next.js), backend development (Node.js, Express), database management (MongoDB, PostgreSQL, MySQL), and DevOps (Docker, AWS, CI/CD).",
   ],
   experience: [
-    "Ram has over 5 years of experience in web development. He has worked as a Senior Frontend Developer at TechCorp, Full Stack Developer at WebSolutions, and Junior Web Developer at Digital Creations.",
-    "Ram's professional journey includes 5+ years in web development across various roles, from junior developer to senior frontend developer, working with diverse technologies and industries.",
+    "Ram currently works as a Senior Developer at RunAsh AI, focused on R&D in LLMs, NLP, and video classification. He's also a Senior Developer at Runash Sons of Industries and a Full Stack Developer at Runash DIT Pvt Ltd.",
+    "Ram's professional journey spans several roles across the Runash family of companies — from full-stack development to senior/lead engineering and applied AI research.",
   ],
   projects: [
-    "Ram has worked on several notable projects including HealthTrack Pro (health tracking app), EcoShop (e-commerce platform), and DevConnect (developer social platform). You can view all projects in the Projects section.",
-    "Some of Ram's featured projects include a health tracking application, an eco-friendly e-commerce platform, and a social network for developers. Each project showcases different skills and technologies.",
+    "Ram has worked on several notable projects, including Runash Son's of Industries (a family-run MSME platform), RunAsh (a live commerce platform), and RunAsh AI (an applied AI research lab). You can view all of them in the Projects section.",
+    "Some of Ram's featured projects include an MSME business platform, a live commerce platform called RunAsh, and RunAsh AI — a research lab focused on building responsible AI for humanity.",
   ],
   contact: [
-    "You can contact Ram through the contact form in the Contact section. Alternatively, you can email him directly at ram.murmu@example.com.",
-    "The best way to reach Ram is through the contact form on this website or via email at ram.murmu@example.com. He's always open to discussing new opportunities and collaborations.",
+    "You can contact Ram through the contact form in the Contact section. Alternatively, you can email him directly at rammurmu@runash.in.",
+    "The best way to reach Ram is through the contact form on this website or via email at rammurmu@runash.in. He's always open to discussing new opportunities and collaborations.",
   ],
   education: [
-    "Ram holds a Master's in Computer Science from Tech University and a Bachelor's in Computer Science from the University of Technology.",
-    "Ram's educational background includes a Master's degree specializing in Software Engineering and AI, and a Bachelor's degree focused on web development and database systems.",
+    "Ram's education includes coursework in Computer Science with a focus on AI and database systems, alongside a background in Commerce from Ranchi University.",
+    "Ram's educational background spans both business fundamentals (Intermediate of Commerce, Ranchi University) and computer science, with a focus on software engineering and artificial intelligence.",
   ],
   default: [
     "I'm not sure I understand. Could you rephrase your question?",
@@ -50,28 +49,26 @@ const botResponses: Record<string, string[]> = {
   ],
 }
 
-// Function to determine the type of user query
 function categorizeQuery(query: string): string {
-  query = query.toLowerCase()
+  const q = query.toLowerCase()
 
-  if (/hi|hello|hey|greetings/i.test(query)) {
+  if (/hi|hello|hey|greetings/i.test(q)) {
     return "greeting"
-  } else if (/skills|technologies|tech stack|languages|frameworks|proficient|good at/i.test(query)) {
+  } else if (/skills|technologies|tech stack|languages|frameworks|proficient|good at/i.test(q)) {
     return "skills"
-  } else if (/experience|work|job|career|professional|company|companies/i.test(query)) {
+  } else if (/experience|work|job|career|professional|company|companies/i.test(q)) {
     return "experience"
-  } else if (/projects|portfolio|work|built|created|developed|applications|apps/i.test(query)) {
+  } else if (/projects|portfolio|built|created|developed|applications|apps/i.test(q)) {
     return "projects"
-  } else if (/contact|email|phone|reach|message|connect/i.test(query)) {
+  } else if (/contact|email|phone|reach|message|connect/i.test(q)) {
     return "contact"
-  } else if (/education|degree|university|college|school|study|studied/i.test(query)) {
+  } else if (/education|degree|university|college|school|study|studied/i.test(q)) {
     return "education"
   } else {
     return "default"
   }
 }
 
-// Function to get a random response from the appropriate category
 function getBotResponse(query: string): string {
   const category = categorizeQuery(query)
   const responses = botResponses[category] || botResponses.default
@@ -92,26 +89,63 @@ export default function Chatbot() {
   const [isTyping, setIsTyping] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const toggleButtonRef = useRef<HTMLButtonElement>(null)
+  const chatWindowRef = useRef<HTMLDivElement>(null)
 
-  // Scroll to bottom of messages
   useEffect(() => {
     if (messagesEndRef.current) {
       messagesEndRef.current.scrollIntoView({ behavior: "smooth" })
     }
   }, [messages])
 
-  // Focus input when chat is opened
   useEffect(() => {
     if (isOpen && inputRef.current) {
       inputRef.current.focus()
     }
   }, [isOpen])
 
+  const closeChat = useCallback(() => {
+    setIsOpen(false)
+    toggleButtonRef.current?.focus()
+  }, [])
+
+  // Escape-to-close + simple focus trap while the chat window is open
+  useEffect(() => {
+    if (!isOpen) return
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeChat()
+        return
+      }
+
+      if (e.key === "Tab" && chatWindowRef.current) {
+        const focusable = chatWindowRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        )
+        if (focusable.length === 0) return
+
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [isOpen, closeChat])
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!inputValue.trim()) return
 
-    // Add user message
     const userMessage: Message = {
       id: `user-${Date.now()}`,
       content: inputValue,
@@ -122,7 +156,6 @@ export default function Chatbot() {
     setInputValue("")
     setIsTyping(true)
 
-    // Simulate bot thinking and typing
     setTimeout(
       () => {
         const botMessage: Message = {
@@ -135,7 +168,7 @@ export default function Chatbot() {
         setIsTyping(false)
       },
       1000 + Math.random() * 1000,
-    ) // Random delay between 1-2 seconds
+    )
   }
 
   return (
@@ -147,7 +180,14 @@ export default function Chatbot() {
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
         className="fixed bottom-6 right-6 z-50"
       >
-        <Button onClick={() => setIsOpen(!isOpen)} className="w-14 h-14 rounded-full shadow-lg" size="icon">
+        <Button
+          ref={toggleButtonRef}
+          onClick={() => setIsOpen(!isOpen)}
+          className="w-14 h-14 rounded-full shadow-lg bg-orange-500 hover:bg-orange-600 text-white"
+          size="icon"
+          aria-expanded={isOpen}
+          aria-controls="chatbot-window"
+        >
           {isOpen ? <X className="h-6 w-6" /> : <MessageSquare className="h-6 w-6" />}
           <span className="sr-only">{isOpen ? "Close chat" : "Open chat"}</span>
         </Button>
@@ -157,37 +197,50 @@ export default function Chatbot() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="chatbot-window"
+            ref={chatWindowRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Chat with Ram's virtual assistant"
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-24 right-6 w-80 md:w-96 h-[500px] max-h-[calc(100vh-120px)] bg-background border border-border rounded-lg shadow-lg overflow-hidden z-50 flex flex-col"
+            className="fixed bottom-24 right-6 w-80 md:w-96 h-[500px] max-h-[calc(100vh-120px)] bg-background border border-border/60 rounded-lg shadow-lg overflow-hidden z-50 flex flex-col"
           >
             {/* Chat header */}
-            <div className="p-4 border-b flex items-center justify-between bg-muted/50">
+            <div className="p-4 border-b border-border/60 flex items-center justify-between bg-muted/50">
               <div className="flex items-center gap-3">
-                <Avatar>
-                  <AvatarImage src="/rammurmu.jpg?height=40&width=40" alt="Bot Avatar" />
-                  <AvatarFallback>RM</AvatarFallback>
+                <Avatar className="border-2 border-orange-500/20">
+                  <AvatarImage src="/rammurmu.jpg" alt="" />
+                  <AvatarFallback className="bg-orange-500/10 text-orange-600">RM</AvatarFallback>
                 </Avatar>
                 <div>
                   <h3 className="font-medium">Ram's Assistant</h3>
                   <p className="text-xs text-muted-foreground">Ask me anything about Ram's portfolio</p>
                 </div>
               </div>
-              <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
+              <Button variant="ghost" size="icon" onClick={closeChat}>
                 <ChevronDown className="h-4 w-4" />
-                <span className="sr-only">Minimize</span>
+                <span className="sr-only">Minimize chat</span>
               </Button>
             </div>
 
             {/* Chat messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <div
+              className="flex-1 overflow-y-auto p-4 space-y-4"
+              role="log"
+              aria-live="polite"
+              aria-label="Chat messages"
+            >
               {messages.map((message) => (
-                <div key={message.id} className={`flex ${message.sender === "user" ? "justify-end" : "justify-start"}`}>
+                <div
+                  key={message.id}
+                  className={`flex ${message.sender === "user" ? "justify-end" : "justify-start"}`}
+                >
                   <div
                     className={`max-w-[80%] rounded-lg p-3 ${
-                      message.sender === "user" ? "bg-primary text-primary-foreground" : "bg-muted"
+                      message.sender === "user" ? "bg-orange-500 text-white" : "bg-muted"
                     }`}
                   >
                     <p>{message.content}</p>
@@ -198,7 +251,7 @@ export default function Chatbot() {
                 </div>
               ))}
               {isTyping && (
-                <div className="flex justify-start">
+                <div className="flex justify-start" role="status" aria-label="Assistant is typing">
                   <div className="max-w-[80%] rounded-lg p-3 bg-muted">
                     <div className="flex items-center gap-1">
                       <div className="w-2 h-2 rounded-full bg-current animate-bounce" />
@@ -218,8 +271,12 @@ export default function Chatbot() {
             </div>
 
             {/* Chat input */}
-            <form onSubmit={handleSubmit} className="p-4 border-t flex gap-2">
+            <form onSubmit={handleSubmit} className="p-4 border-t border-border/60 flex gap-2">
+              <label htmlFor="chatbot-input" className="sr-only">
+                Type your message
+              </label>
               <Input
+                id="chatbot-input"
                 ref={inputRef}
                 type="text"
                 placeholder="Type your message..."
@@ -227,9 +284,14 @@ export default function Chatbot() {
                 onChange={(e) => setInputValue(e.target.value)}
                 className="flex-1"
               />
-              <Button type="submit" size="icon" disabled={!inputValue.trim() || isTyping}>
+              <Button
+                type="submit"
+                size="icon"
+                disabled={!inputValue.trim() || isTyping}
+                className="bg-orange-500 hover:bg-orange-600 text-white disabled:opacity-70"
+              >
                 {isTyping ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                <span className="sr-only">Send</span>
+                <span className="sr-only">Send message</span>
               </Button>
             </form>
           </motion.div>
@@ -237,4 +299,4 @@ export default function Chatbot() {
       </AnimatePresence>
     </>
   )
-}
+    }
