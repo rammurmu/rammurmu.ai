@@ -92,7 +92,7 @@ export default function Header() {
           href="#home"
           className="text-xl font-bold tracking-tight transition-opacity hover:opacity-80"
         >
-          Ram<span className="text-primary">Murmu</span>
+          R<span className="text-primary">M</span>
         </Link>
 
         {/* Desktop Navigation */}
