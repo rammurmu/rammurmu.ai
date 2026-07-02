@@ -1,159 +1,147 @@
-"use client"
-
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { Calendar, Clock, ArrowLeft, Github, Twitter, Linkedin } from "lucide-react"
+import { Calendar, Clock, ArrowLeft, Twitter, Linkedin, Link2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { blogPosts } from "@/app/blog/page"
 
-// Sample blog post data
-const blogPosts = [
-  {
-    id: 1,
-    title: "Building Scalable React Applications with Next.js",
-    excerpt:
-      "Learn how to leverage Next.js features to build performant and scalable React applications that can handle growth.",
-    date: "May 15, 2023",
-    readTime: "8 min read",
-    slug: "building-scalable-react-applications",
-    image: "/placeholder.svg?height=600&width=1200",
-    category: "Web Development",
-    content: `
-      <p>Next.js has revolutionized the way we build React applications by providing a powerful framework that combines server-side rendering, static site generation, and client-side rendering in a single package.</p>
-      
-      <h2>Why Next.js?</h2>
-      <p>When building scalable applications, performance and developer experience are crucial factors. Next.js addresses both of these concerns with features like:</p>
-      <ul>
-        <li>Automatic code splitting for faster page loads</li>
-        <li>Server-side rendering for improved SEO and initial load performance</li>
-        <li>Static site generation for blazing-fast page loads</li>
-        <li>Built-in API routes for backend functionality</li>
-        <li>File-based routing for simplified navigation</li>
-      </ul>
-      
-      <h2>Getting Started with Next.js</h2>
-      <p>Setting up a Next.js project is straightforward. You can use the create-next-app command to bootstrap a new project:</p>
-      <pre><code>npx create-next-app my-next-app</code></pre>
-      
-      <p>This command sets up a new Next.js project with all the necessary configurations and dependencies.</p>
-      
-      <h2>Building Scalable Components</h2>
-      <p>One of the key aspects of building scalable React applications is creating reusable components. With Next.js, you can organize your components in a way that promotes reusability and maintainability.</p>
-      
-      <p>Here's an example of a reusable button component:</p>
-      <pre><code>// components/Button.js
-import React from 'react';
-
-const Button = ({ children, onClick, variant = 'primary' }) => {
-  const baseClasses = 'px-4 py-2 rounded font-medium';
-  const variantClasses = {
-    primary: 'bg-blue-500 text-white hover:bg-blue-600',
-    secondary: 'bg-gray-200 text-gray-800 hover:bg-gray-300',
-    danger: 'bg-red-500 text-white hover:bg-red-600',
-  };
-
-  return (
-    <button
-      className={\`\${baseClasses} \${variantClasses[variant]}\`}
-      onClick={onClick}
-    >
-      {children}
-    </button>
-  );
-};
-
-export default Button;</code></pre>
-      
-      <h2>Optimizing Performance</h2>
-      <p>Next.js provides several features for optimizing performance, such as:</p>
-      
-      <h3>Image Optimization</h3>
-      <p>The Next.js Image component automatically optimizes images for different screen sizes and formats:</p>
-      <pre><code>import Image from 'next/image';
-
-function MyComponent() {
-  return (
-    <Image
-      src="/profile.jpg"
-      alt="Profile Picture"
-      width={500}
-      height={500}
-      priority
-    />
-  );
-}</code></pre>
-      
-      <h3>Code Splitting</h3>
-      <p>Next.js automatically splits your code into smaller chunks, loading only what's necessary for each page. This significantly improves the initial load time of your application.</p>
-      
-      <h2>Conclusion</h2>
-      <p>Next.js provides a robust framework for building scalable React applications. By leveraging its features like server-side rendering, static site generation, and built-in optimizations, you can create high-performance applications that can handle growth and provide an excellent user experience.</p>
-      
-      <p>In future articles, we'll dive deeper into specific Next.js features and explore advanced patterns for building complex applications.</p>
-    `,
-  },
-  // Add more blog posts with content...
-]
+// Share URL builders
+function twitterShareUrl(title: string, url: string) {
+  return `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`
+}
+function linkedinShareUrl(url: string) {
+  return `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`
+}
 
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const post = blogPosts.find((post) => post.slug === params.slug)
 
-  if (!post) {
-    notFound()
-  }
+  if (!post) notFound()
+
+  // Posts without content should also 404 rather than render an empty article
+  if (!("content" in post) || !post.content) notFound()
+
+  const postUrl = `${process.env.NEXT_PUBLIC_APP_URL}/blog/${post.slug}`
 
   return (
-    <main className="min-h-screen pt-32 pb-20">
-      <div className="container mx-auto px-4 max-w-4xl">
-        <Button asChild variant="ghost" className="mb-6">
+    <main className="relative min-h-screen pt-32 pb-20 overflow-hidden">
+      {/* Ambient glow — consistent with other page headers */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-20 left-1/2 h-[400px] w-[700px] -translate-x-1/2 rounded-full opacity-[0.06] blur-3xl"
+        style={{ background: "linear-gradient(135deg, #f97316, #f59e0b)" }}
+      />
+
+      <div className="container relative mx-auto px-4 max-w-4xl">
+        <Button asChild variant="ghost" className="mb-6 group -ml-4">
           <Link href="/blog">
-            <ArrowLeft className="mr-2 h-4 w-4" /> Back to Blog
+            <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" />
+            Back to Blog
           </Link>
         </Button>
 
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-sm text-primary font-medium mb-4">
-            <span className="bg-primary/10 px-3 py-1 rounded-full">{post.category}</span>
-          </div>
-          <h1 className="text-4xl font-bold mb-4">{post.title}</h1>
+          <span className="mb-4 flex w-fit items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/5 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-orange-500">
+            Writing
+          </span>
+
+          <Badge className="mb-4 mt-3 bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500/20 border-none">
+            {post.category}
+          </Badge>
+
+          <h1 className="text-4xl font-bold mb-4 leading-tight">{post.title}</h1>
+
           <div className="flex items-center gap-6 text-sm text-muted-foreground mb-6">
-            <div className="flex items-center">
-              <Calendar className="h-4 w-4 mr-1" />
+            <div className="flex items-center gap-1.5">
+              <Calendar className="h-4 w-4" />
               {post.date}
             </div>
-            <div className="flex items-center">
-              <Clock className="h-4 w-4 mr-1" />
+            <div className="flex items-center gap-1.5">
+              <Clock className="h-4 w-4" />
               {post.readTime}
             </div>
           </div>
         </div>
 
-        <div className="relative w-full h-[400px] mb-8 rounded-xl overflow-hidden">
-          <Image src={post.image || "/placeholder.svg"} alt={post.title} fill className="object-cover" priority />
+        <div className="relative w-full h-[400px] mb-10 rounded-xl overflow-hidden border border-border/60 shadow-lg">
+          <Image
+            src={post.image || "/placeholder.svg"}
+            alt={post.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 896px"
+            className="object-cover"
+            priority
+          />
         </div>
 
-        <article className="prose prose-lg dark:prose-invert max-w-none mb-12">
-          <div dangerouslySetInnerHTML={{ __html: post.content }} />
-        </article>
+        {/*
+          SECURITY NOTE: dangerouslySetInnerHTML is safe here only because content
+          is sourced from a hardcoded local array. When content moves to a CMS or
+          any external/user-supplied source, add DOMPurify sanitization here:
+            import DOMPurify from "isomorphic-dompurify"
+            const clean = DOMPurify.sanitize(post.content)
+            <div dangerouslySetInnerHTML={{ __html: clean }} />
+        */}
+        <article
+          className="prose prose-lg dark:prose-invert max-w-none mb-12
+            prose-headings:font-bold prose-headings:tracking-tight
+            prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
+            prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
+            prose-p:leading-relaxed prose-p:text-foreground/80
+            prose-a:text-orange-500 prose-a:no-underline hover:prose-a:underline
+            prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
+            prose-pre:bg-muted prose-pre:border prose-pre:border-border/60
+            prose-li:text-foreground/80 prose-li:leading-relaxed
+            prose-strong:text-foreground"
+          dangerouslySetInnerHTML={{ __html: post.content }}
+        />
 
-        <div className="border-t border-muted pt-8">
+        <div className="border-t border-border/60 pt-8">
           <h3 className="text-lg font-semibold mb-4">Share this article</h3>
           <div className="flex gap-3">
-            <Button variant="outline" size="icon" className="rounded-full">
-              <Twitter className="h-5 w-5" />
-              <span className="sr-only">Share on Twitter</span>
+            <Button
+              asChild
+              variant="outline"
+              size="icon"
+              className="rounded-full border-orange-500/30 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-colors"
+            >
+              <a
+                href={twitterShareUrl(post.title, postUrl)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Twitter className="h-5 w-5" />
+                <span className="sr-only">Share on Twitter</span>
+              </a>
             </Button>
-            <Button variant="outline" size="icon" className="rounded-full">
-              <Linkedin className="h-5 w-5" />
-              <span className="sr-only">Share on LinkedIn</span>
+            <Button
+              asChild
+              variant="outline"
+              size="icon"
+              className="rounded-full border-orange-500/30 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-colors"
+            >
+              <a
+                href={linkedinShareUrl(postUrl)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Linkedin className="h-5 w-5" />
+                <span className="sr-only">Share on LinkedIn</span>
+              </a>
             </Button>
-            <Button variant="outline" size="icon" className="rounded-full">
-              <Github className="h-5 w-5" />
-              <span className="sr-only">Share on GitHub</span>
+            <Button
+              variant="outline"
+              size="icon"
+              className="rounded-full border-orange-500/30 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-colors"
+              onClick={() => navigator.clipboard.writeText(postUrl)}
+            >
+              <Link2 className="h-5 w-5" />
+              <span className="sr-only">Copy link</span>
             </Button>
           </div>
         </div>
       </div>
     </main>
   )
-}
+      }
