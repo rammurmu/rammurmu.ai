@@ -1,0 +1,29 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171008"/>
+      <stop offset="100%" stop-color="#0a0705"/>
+    </linearGradient>
+    <linearGradient id="taccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <radialGradient id="tglow" cx="55%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#tbg)"/>
+  <circle cx="650" cy="260" r="420" fill="url(#tglow)"/>
+
+  <!-- angle-bracket / generic type motif -->
+  <g transform="translate(600,260)" opacity="0.95">
+    <path d="M-160,-90 L-220,0 L-160,90" fill="none" stroke="url(#taccent)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path d="M160,-90 L220,0 L160,90" fill="none" stroke="url(#taccent)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <rect x="-60" y="-70" width="120" height="140" rx="14" fill="#161210" stroke="url(#taccent)" stroke-width="2.5"/>
+    <text x="0" y="16" font-family="monospace" font-weight="bold" font-size="56" fill="url(#taccent)" text-anchor="middle">T</text>
+  </g>
+
+  <text x="80" y="540" font-family="Georgia, serif" font-size="22" fill="#f97316" letter-spacing="2" opacity="0.85">TYPESCRIPT</text>
+  <text x="80" y="575" font-family="Georgia, serif" font-size="16" fill="#8a7d70">Advanced patterns</text>
+</svg>

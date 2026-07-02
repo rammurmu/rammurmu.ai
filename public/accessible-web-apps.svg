@@ -1,0 +1,35 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="acbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#190f08"/>
+      <stop offset="100%" stop-color="#0a0706"/>
+    </linearGradient>
+    <linearGradient id="acaccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <radialGradient id="acglow" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#acbg)"/>
+  <circle cx="540" cy="280" r="420" fill="url(#acglow)"/>
+
+  <!-- inclusive figure / universal access motif -->
+  <g transform="translate(600,260)">
+    <circle r="170" fill="none" stroke="url(#acaccent)" stroke-width="2.5" opacity="0.5"/>
+    <circle cx="0" cy="-60" r="34" fill="url(#acaccent)" opacity="0.9"/>
+    <path
+      d="M0,-20 L0,90 M-70,10 L70,10 M-50,170 L0,90 L50,170"
+      fill="none"
+      stroke="url(#acaccent)"
+      stroke-width="14"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <text x="80" y="540" font-family="Georgia, serif" font-size="22" fill="#fbbf24" letter-spacing="2" opacity="0.85">ACCESSIBILITY</text>
+  <text x="80" y="575" font-family="Georgia, serif" font-size="16" fill="#8a7d70">Inclusive web design</text>
+</svg>

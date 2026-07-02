@@ -1,0 +1,45 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#150d07"/>
+      <stop offset="100%" stop-color="#080605"/>
+    </linearGradient>
+    <linearGradient id="saccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <radialGradient id="sglow" cx="60%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sbg)"/>
+  <circle cx="760" cy="220" r="400" fill="url(#sglow)"/>
+
+  <!-- cloud + function nodes motif -->
+  <g transform="translate(560,220)">
+    <path
+      d="M-140,40 a60,60 0 0 1 10,-119 a80,80 0 0 1 155,-10 a55,55 0 0 1 5,129 Z"
+      fill="#161210"
+      stroke="url(#saccent)"
+      stroke-width="2.5"
+    />
+    <g fill="url(#saccent)">
+      <circle cx="-90" cy="10" r="6"/>
+      <circle cx="-30" cy="-30" r="6"/>
+      <circle cx="40" cy="0" r="6"/>
+    </g>
+    <g stroke="url(#saccent)" stroke-width="1.4" opacity="0.6">
+      <line x1="-90" y1="10" x2="-30" y2="-30"/>
+      <line x1="-30" y1="-30" x2="40" y2="0"/>
+    </g>
+    <!-- function brackets dropping below the cloud -->
+    <g transform="translate(-10,90)" stroke="url(#saccent)" stroke-width="6" fill="none" stroke-linecap="round">
+      <path d="M-50,-20 L-66,0 L-50,20"/>
+      <path d="M50,-20 L66,0 L50,20"/>
+    </g>
+  </g>
+
+  <text x="80" y="540" font-family="Georgia, serif" font-size="22" fill="#f97316" letter-spacing="2" opacity="0.85">SERVERLESS</text>
+  <text x="80" y="575" font-family="Georgia, serif" font-size="16" fill="#8a7d70">Architecture &amp; scale</text>
+</svg>
