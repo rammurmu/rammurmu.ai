@@ -6,21 +6,20 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { SectionTitle, FadeIn } from "./motion-wrapper"
 import { motion } from "framer-motion"
 import {
-  BarChart,
-  Bar,
-  LineChart,
-  Line,
-  PieChart,
-  Pie,
-  Cell,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
+  BarChart, Bar, LineChart, Line, PieChart, Pie, Cell,
+  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
 } from "recharts"
-import { ArrowUpRight, Users, Eye, Clock, MousePointerClick, Globe } from "lucide-react"
+import { ArrowUpRight, ArrowDownRight, Users, Eye, Clock, MousePointerClick, Globe } from "lucide-react"
+
+// Brand-aligned chart palette from CLAUDE.md design system
+const BRAND = {
+  orange:  "#f97316",
+  amber:   "#f59e0b",
+  purple:  "#a78bfa",
+  green:   "#34d399",
+  blue:    "#38bdf8",
+}
+const PIE_COLORS = [BRAND.orange, BRAND.blue, BRAND.purple, BRAND.green, BRAND.amber]
 
 // Sample analytics data
 const visitorData = [
@@ -34,43 +33,94 @@ const visitorData = [
 ]
 
 const pageViewsData = [
-  { name: "Home", views: 2500 },
+  { name: "Home",     views: 2500 },
   { name: "Projects", views: 1800 },
-  { name: "Blog", views: 1200 },
-  { name: "About", views: 900 },
-  { name: "Contact", views: 600 },
+  { name: "Blog",     views: 1200 },
+  { name: "About",    views: 900  },
+  { name: "Contact",  views: 600  },
 ]
 
 const locationData = [
-  { name: "United States", value: 40 },
-  { name: "India", value: 25 },
-  { name: "United Kingdom", value: 15 },
-  { name: "Germany", value: 10 },
-  { name: "Others", value: 10 },
+  { name: "India",          value: 35 },
+  { name: "United States",  value: 28 },
+  { name: "United Kingdom", value: 14 },
+  { name: "Germany",        value: 12 },
+  { name: "Others",         value: 11 },
 ]
 
-const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042", "#8884d8"]
-
 const referrerData = [
-  { name: "Direct", value: 35 },
-  { name: "Google", value: 30 },
+  { name: "Direct",   value: 35 },
+  { name: "Google",   value: 30 },
   { name: "LinkedIn", value: 15 },
-  { name: "GitHub", value: 12 },
-  { name: "Twitter", value: 8 },
+  { name: "GitHub",   value: 12 },
+  { name: "Twitter",  value: 8  },
+]
+
+// Content engagement — real RunAsh projects matching the portfolio
+const contentData = [
+  { name: "RunAsh AI Labs",    views: 1400, engagement: 88 },
+  { name: "RunAsh Live",       views: 1200, engagement: 82 },
+  { name: "RunAsh Commerce",   views: 980,  engagement: 76 },
+  { name: "RunAshChat",        views: 850,  engagement: 72 },
+  { name: "RunAsh Industries", views: 700,  engagement: 65 },
+]
+
+const PERIODS = ["7d", "30d", "90d"] as const
+type Period = typeof PERIODS[number]
+
+const summaryCards = (totalVisitors: number, totalPageViews: number) => [
+  {
+    label: "Total Visitors",
+    value: totalVisitors.toLocaleString(),
+    icon: Users,
+    change: "+12%",
+    positive: true,
+  },
+  {
+    label: "Page Views",
+    value: totalPageViews.toLocaleString(),
+    icon: Eye,
+    change: "+18%",
+    positive: true,
+  },
+  {
+    label: "Avg. Time on Site",
+    value: "2m 45s",
+    icon: Clock,
+    change: "+5%",
+    positive: true,
+  },
+  {
+    label: "Bounce Rate",
+    value: "32%",
+    icon: MousePointerClick,
+    change: "−3%",
+    positive: true, // lower bounce = good
+  },
 ]
 
 export default function AnalyticsDashboard() {
-  const [period, setPeriod] = useState("7d")
+  const [period, setPeriod] = useState<Period>("7d")
 
-  // Calculate summary metrics
-  const totalVisitors = visitorData.reduce((sum, item) => sum + item.visitors, 0)
-  const totalPageViews = visitorData.reduce((sum, item) => sum + item.pageViews, 0)
-  const avgTimeOnSite = "2m 45s"
-  const bounceRate = "32%"
+  const totalVisitors  = visitorData.reduce((sum, d) => sum + d.visitors, 0)
+  const totalPageViews = visitorData.reduce((sum, d) => sum + d.pageViews, 0)
+  const cards = summaryCards(totalVisitors, totalPageViews)
 
   return (
-    <section id="analytics" className="py-20">
-      <div className="container mx-auto px-4">
+    <section id="analytics" className="relative py-24 overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-0 left-1/2 h-[400px] w-[600px] -translate-x-1/2 rounded-full opacity-[0.06] blur-3xl"
+        style={{ background: "linear-gradient(135deg, #f97316, #f59e0b)" }}
+      />
+
+      <div className="container relative mx-auto px-4">
+        <FadeIn>
+          <span className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/5 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-orange-500">
+            Analytics
+          </span>
+        </FadeIn>
+
         <SectionTitle>Portfolio Analytics</SectionTitle>
 
         <FadeIn delay={2}>
@@ -79,204 +129,117 @@ export default function AnalyticsDashboard() {
           </p>
         </FadeIn>
 
-        <Tabs defaultValue="overview" className="space-y-4">
-          <div className="flex justify-between items-center">
-            <TabsList>
-              <TabsTrigger value="overview">Overview</TabsTrigger>
-              <TabsTrigger value="traffic">Traffic</TabsTrigger>
-              <TabsTrigger value="content">Content</TabsTrigger>
-              <TabsTrigger value="locations">Locations</TabsTrigger>
+        <Tabs defaultValue="overview" className="space-y-6">
+          {/* Tab header row */}
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <TabsList className="bg-muted/60 border border-border/60">
+              {["overview", "traffic", "content", "locations"].map((tab) => (
+                <TabsTrigger
+                  key={tab}
+                  value={tab}
+                  className="capitalize data-[state=active]:bg-orange-500 data-[state=active]:text-white"
+                >
+                  {tab}
+                </TabsTrigger>
+              ))}
             </TabsList>
 
-            <div className="flex items-center gap-2">
-              <TabsList>
-                <TabsTrigger value="7d" onClick={() => setPeriod("7d")}>
-                  7d
-                </TabsTrigger>
-                <TabsTrigger value="30d" onClick={() => setPeriod("30d")}>
-                  30d
-                </TabsTrigger>
-                <TabsTrigger value="90d" onClick={() => setPeriod("90d")}>
-                  90d
-                </TabsTrigger>
-              </TabsList>
+            {/* Period selector — plain buttons, NOT TabsTrigger */}
+            <div className="flex items-center gap-1 rounded-lg border border-border/60 bg-muted/60 p-1">
+              {PERIODS.map((p) => (
+                <button
+                  key={p}
+                  onClick={() => setPeriod(p)}
+                  className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
+                    period === p
+                      ? "bg-orange-500 text-white"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                  }`}
+                >
+                  {p}
+                </button>
+              ))}
             </div>
           </div>
 
+          {/* Overview tab */}
           <TabsContent value="overview" className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.1 }}
-              >
-                <Card>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Total Visitors</CardTitle>
-                    <Users className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">{totalVisitors.toLocaleString()}</div>
-                    <p className="text-xs text-muted-foreground flex items-center">
-                      <span className="text-green-500 flex items-center mr-1">
-                        <ArrowUpRight className="h-3 w-3" />
-                        12%
-                      </span>
-                      vs previous period
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.2 }}
-              >
-                <Card>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Page Views</CardTitle>
-                    <Eye className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">{totalPageViews.toLocaleString()}</div>
-                    <p className="text-xs text-muted-foreground flex items-center">
-                      <span className="text-green-500 flex items-center mr-1">
-                        <ArrowUpRight className="h-3 w-3" />
-                        18%
-                      </span>
-                      vs previous period
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.3 }}
-              >
-                <Card>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Avg. Time on Site</CardTitle>
-                    <Clock className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">{avgTimeOnSite}</div>
-                    <p className="text-xs text-muted-foreground flex items-center">
-                      <span className="text-green-500 flex items-center mr-1">
-                        <ArrowUpRight className="h-3 w-3" />
-                        5%
-                      </span>
-                      vs previous period
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.4 }}
-              >
-                <Card>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Bounce Rate</CardTitle>
-                    <MousePointerClick className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">{bounceRate}</div>
-                    <p className="text-xs text-muted-foreground flex items-center">
-                      <span className="text-green-500 flex items-center mr-1">
-                        <ArrowUpRight className="h-3 w-3 rotate-180" />
-                        3%
-                      </span>
-                      vs previous period
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
+              {cards.map((card, i) => (
+                <motion.div
+                  key={card.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: i * 0.1 }}
+                >
+                  <Card className="border-border/60 bg-background/80 backdrop-blur-sm hover:border-orange-500/30 transition-colors">
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                      <CardTitle className="text-sm font-medium">{card.label}</CardTitle>
+                      <card.icon className="h-4 w-4 text-orange-500" />
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-2xl font-bold">{card.value}</div>
+                      <p className="text-xs text-muted-foreground flex items-center gap-0.5 mt-1">
+                        {card.positive
+                          ? <ArrowUpRight className="h-3 w-3 text-emerald-500" />
+                          : <ArrowDownRight className="h-3 w-3 text-red-400" />
+                        }
+                        <span className={card.positive ? "text-emerald-500" : "text-red-400"}>
+                          {card.change}
+                        </span>
+                        <span className="ml-1">vs previous period</span>
+                      </p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.5 }}
-              >
-                <Card className="col-span-1">
-                  <CardHeader>
-                    <CardTitle>Visitors & Page Views</CardTitle>
-                    <CardDescription>Trend over the last {period}</CardDescription>
-                  </CardHeader>
-                  <CardContent className="h-80">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart
-                        data={visitorData}
-                        margin={{
-                          top: 5,
-                          right: 30,
-                          left: 20,
-                          bottom: 5,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="name" />
-                        <YAxis />
-                        <Tooltip />
-                        <Legend />
-                        <Line
-                          type="monotone"
-                          dataKey="visitors"
-                          stroke="#8884d8"
-                          activeDot={{ r: 8 }}
-                          strokeWidth={2}
-                        />
-                        <Line type="monotone" dataKey="pageViews" stroke="#82ca9d" strokeWidth={2} />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  </CardContent>
-                </Card>
-              </motion.div>
+              <Card className="border-border/60 bg-background/80 backdrop-blur-sm">
+                <CardHeader>
+                  <CardTitle>Visitors &amp; Page Views</CardTitle>
+                  <CardDescription>Trend over the last {period}</CardDescription>
+                </CardHeader>
+                <CardContent className="h-80">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={visitorData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                      <XAxis dataKey="name" tick={{ fontSize: 12 }} />
+                      <YAxis tick={{ fontSize: 12 }} />
+                      <Tooltip contentStyle={{ background: "var(--bg, #111)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8 }} />
+                      <Legend />
+                      <Line type="monotone" dataKey="visitors"  stroke={BRAND.orange} strokeWidth={2} dot={false} activeDot={{ r: 5 }} />
+                      <Line type="monotone" dataKey="pageViews" stroke={BRAND.amber}  strokeWidth={2} dot={false} activeDot={{ r: 5 }} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </CardContent>
+              </Card>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.6 }}
-              >
-                <Card className="col-span-1">
-                  <CardHeader>
-                    <CardTitle>Page Views by Section</CardTitle>
-                    <CardDescription>Most popular sections of the portfolio</CardDescription>
-                  </CardHeader>
-                  <CardContent className="h-80">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={pageViewsData}
-                        margin={{
-                          top: 5,
-                          right: 30,
-                          left: 20,
-                          bottom: 5,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="name" />
-                        <YAxis />
-                        <Tooltip />
-                        <Legend />
-                        <Bar dataKey="views" fill="#8884d8" />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </CardContent>
-                </Card>
-              </motion.div>
+              <Card className="border-border/60 bg-background/80 backdrop-blur-sm">
+                <CardHeader>
+                  <CardTitle>Page Views by Section</CardTitle>
+                  <CardDescription>Most popular sections of the portfolio</CardDescription>
+                </CardHeader>
+                <CardContent className="h-80">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={pageViewsData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                      <XAxis dataKey="name" tick={{ fontSize: 12 }} />
+                      <YAxis tick={{ fontSize: 12 }} />
+                      <Tooltip contentStyle={{ background: "var(--bg, #111)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8 }} />
+                      <Bar dataKey="views" fill={BRAND.orange} radius={[4, 4, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </CardContent>
+              </Card>
             </div>
           </TabsContent>
 
+          {/* Traffic tab */}
           <TabsContent value="traffic" className="space-y-4">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <Card className="col-span-1">
+              <Card className="border-border/60 bg-background/80 backdrop-blur-sm">
                 <CardHeader>
                   <CardTitle>Traffic Sources</CardTitle>
                   <CardDescription>Where visitors are coming from</CardDescription>
@@ -284,28 +247,22 @@ export default function AnalyticsDashboard() {
                 <CardContent className="h-80">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
-                      <Pie
-                        data={referrerData}
-                        cx="50%"
-                        cy="50%"
-                        labelLine={false}
-                        outerRadius={80}
-                        fill="#8884d8"
-                        dataKey="value"
+                      <Pie data={referrerData} cx="50%" cy="50%" outerRadius={80} dataKey="value"
                         label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+                        labelLine={false}
                       >
-                        {referrerData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        {referrerData.map((_, i) => (
+                          <Cell key={`ref-${i}`} fill={PIE_COLORS[i % PIE_COLORS.length]} />
                         ))}
                       </Pie>
-                      <Tooltip />
+                      <Tooltip contentStyle={{ background: "var(--bg, #111)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8 }} />
                       <Legend />
                     </PieChart>
                   </ResponsiveContainer>
                 </CardContent>
               </Card>
 
-              <Card className="col-span-1">
+              <Card className="border-border/60 bg-background/80 backdrop-blur-sm">
                 <CardHeader>
                   <CardTitle>Traffic by Device</CardTitle>
                   <CardDescription>Devices used to access the portfolio</CardDescription>
@@ -314,24 +271,18 @@ export default function AnalyticsDashboard() {
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart
                       data={[
-                        { name: "Mobile", value: 45 },
+                        { name: "Mobile",  value: 45 },
                         { name: "Desktop", value: 40 },
-                        { name: "Tablet", value: 15 },
+                        { name: "Tablet",  value: 15 },
                       ]}
                       layout="vertical"
-                      margin={{
-                        top: 5,
-                        right: 30,
-                        left: 20,
-                        bottom: 5,
-                      }}
+                      margin={{ top: 5, right: 20, left: 10, bottom: 5 }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis type="number" />
-                      <YAxis dataKey="name" type="category" />
-                      <Tooltip />
-                      <Legend />
-                      <Bar dataKey="value" fill="#82ca9d" name="Percentage" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                      <XAxis type="number" tick={{ fontSize: 12 }} />
+                      <YAxis dataKey="name" type="category" tick={{ fontSize: 12 }} />
+                      <Tooltip contentStyle={{ background: "var(--bg, #111)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8 }} />
+                      <Bar dataKey="value" fill={BRAND.blue} radius={[0, 4, 4, 0]} name="Percentage %" />
                     </BarChart>
                   </ResponsiveContainer>
                 </CardContent>
@@ -339,48 +290,34 @@ export default function AnalyticsDashboard() {
             </div>
           </TabsContent>
 
+          {/* Content tab */}
           <TabsContent value="content" className="space-y-4">
-            <Card>
+            <Card className="border-border/60 bg-background/80 backdrop-blur-sm">
               <CardHeader>
                 <CardTitle>Content Engagement</CardTitle>
-                <CardDescription>Most engaging content on the portfolio</CardDescription>
+                <CardDescription>Most engaging projects on the portfolio</CardDescription>
               </CardHeader>
               <CardContent className="h-96">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={[
-                      { name: "HealthTrack Pro", views: 1200, engagement: 85 },
-                      { name: "EcoShop", views: 950, engagement: 78 },
-                      { name: "DevConnect", views: 850, engagement: 72 },
-                      { name: "SmartHome Hub", views: 700, engagement: 65 },
-                      { name: "TravelBuddy", views: 650, engagement: 60 },
-                      { name: "CodeReview AI", views: 600, engagement: 58 },
-                      { name: "FinTrack", views: 550, engagement: 55 },
-                    ]}
-                    margin={{
-                      top: 20,
-                      right: 30,
-                      left: 20,
-                      bottom: 5,
-                    }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="name" />
-                    <YAxis yAxisId="left" orientation="left" stroke="#8884d8" />
-                    <YAxis yAxisId="right" orientation="right" stroke="#82ca9d" />
-                    <Tooltip />
+                  <BarChart data={contentData} margin={{ top: 20, right: 30, left: 0, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                    <XAxis dataKey="name" tick={{ fontSize: 11 }} />
+                    <YAxis yAxisId="left"  orientation="left"  stroke={BRAND.orange} tick={{ fontSize: 12 }} />
+                    <YAxis yAxisId="right" orientation="right" stroke={BRAND.purple} tick={{ fontSize: 12 }} />
+                    <Tooltip contentStyle={{ background: "var(--bg, #111)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8 }} />
                     <Legend />
-                    <Bar yAxisId="left" dataKey="views" fill="#8884d8" name="Views" />
-                    <Bar yAxisId="right" dataKey="engagement" fill="#82ca9d" name="Engagement Score" />
+                    <Bar yAxisId="left"  dataKey="views"      fill={BRAND.orange} radius={[4, 4, 0, 0]} name="Views" />
+                    <Bar yAxisId="right" dataKey="engagement" fill={BRAND.purple} radius={[4, 4, 0, 0]} name="Engagement Score" />
                   </BarChart>
                 </ResponsiveContainer>
               </CardContent>
             </Card>
           </TabsContent>
 
+          {/* Locations tab */}
           <TabsContent value="locations" className="space-y-4">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <Card className="col-span-1">
+              <Card className="border-border/60 bg-background/80 backdrop-blur-sm">
                 <CardHeader>
                   <CardTitle>Visitor Locations</CardTitle>
                   <CardDescription>Geographic distribution of visitors</CardDescription>
@@ -388,28 +325,22 @@ export default function AnalyticsDashboard() {
                 <CardContent className="h-80">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
-                      <Pie
-                        data={locationData}
-                        cx="50%"
-                        cy="50%"
-                        labelLine={false}
-                        outerRadius={80}
-                        fill="#8884d8"
-                        dataKey="value"
+                      <Pie data={locationData} cx="50%" cy="50%" outerRadius={80} dataKey="value"
                         label={({ name, value }) => `${name}: ${value}%`}
+                        labelLine={false}
                       >
-                        {locationData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        {locationData.map((_, i) => (
+                          <Cell key={`loc-${i}`} fill={PIE_COLORS[i % PIE_COLORS.length]} />
                         ))}
                       </Pie>
-                      <Tooltip />
+                      <Tooltip contentStyle={{ background: "var(--bg, #111)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8 }} />
                       <Legend />
                     </PieChart>
                   </ResponsiveContainer>
                 </CardContent>
               </Card>
 
-              <Card className="col-span-1">
+              <Card className="border-border/60 bg-background/80 backdrop-blur-sm">
                 <CardHeader>
                   <CardTitle>Top Cities</CardTitle>
                   <CardDescription>Cities with the most visitors</CardDescription>
@@ -417,35 +348,30 @@ export default function AnalyticsDashboard() {
                 <CardContent className="h-80">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-2">
-                      <Globe className="h-4 w-4 text-muted-foreground" />
-                      <span className="font-medium">Global Reach</span>
+                      <Globe className="h-4 w-4 text-orange-500" />
+                      <span className="font-medium text-sm">Global Reach</span>
                     </div>
-                    <span className="text-sm text-muted-foreground">25 countries, 120+ cities</span>
+                    <span className="text-xs text-muted-foreground">25 countries · 120+ cities</span>
                   </div>
                   <ResponsiveContainer width="100%" height="80%">
                     <BarChart
                       data={[
-                        { name: "Bangalore", value: 15 },
-                        { name: "San Francisco", value: 12 },
-                        { name: "New York", value: 10 },
-                        { name: "London", value: 8 },
-                        { name: "Berlin", value: 6 },
-                        { name: "Toronto", value: 5 },
-                        { name: "Sydney", value: 4 },
+                        { name: "Bokaro",        value: 18 },
+                        { name: "Ranchi",         value: 14 },
+                        { name: "Bangalore",      value: 12 },
+                        { name: "San Francisco",  value: 10 },
+                        { name: "New York",       value: 8  },
+                        { name: "London",         value: 7  },
+                        { name: "Berlin",         value: 5  },
                       ]}
                       layout="vertical"
-                      margin={{
-                        top: 5,
-                        right: 30,
-                        left: 20,
-                        bottom: 5,
-                      }}
+                      margin={{ top: 5, right: 20, left: 10, bottom: 5 }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis type="number" />
-                      <YAxis dataKey="name" type="category" />
-                      <Tooltip />
-                      <Bar dataKey="value" fill="#0088FE" name="Percentage" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                      <XAxis type="number" tick={{ fontSize: 12 }} />
+                      <YAxis dataKey="name" type="category" tick={{ fontSize: 11 }} />
+                      <Tooltip contentStyle={{ background: "var(--bg, #111)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8 }} />
+                      <Bar dataKey="value" fill={BRAND.green} radius={[0, 4, 4, 0]} name="%" />
                     </BarChart>
                   </ResponsiveContainer>
                 </CardContent>
