@@ -22,7 +22,7 @@ const projects = [
   {
     id: 2,
     title: "RunAsh",
-    description: "A live commerce platform.",
+    description: "An agentic live-commerce platform championing eco-friendly products and sustainable living.",
     image: "/projects/runash.svg",
     tags: ["Next.js", "PostgreSQL", "Tailwind CSS"],
     liveUrl: "https://runash.in",
